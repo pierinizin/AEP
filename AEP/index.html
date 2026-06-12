@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urbano - Mapeamento de Estacionamento</title>
+    <!-- CSS Nativo do Leaflet -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Painel Lateral -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-dot"></div>
+                <h1>URBANO</h1>
+            </div>
+
+            <div class="instructions">
+                <p>1. Preencha seus dados de cadastro abaixo.</p>
+                <p>2. Clique em uma vaga <strong>VERDE (Livre)</strong> no bolsão do mapa para estacionar.</p>
+            </div>
+            
+            <div class="user-card">
+                <h2>Seu Cadastro</h2>
+                <div class="form-group">
+                    <label>Motorista</label>
+                    <input type="text" id="motorista" value="Gabriel Pierini" placeholder="Seu nome completo">
+                </div>
+                <div class="form-group">
+                    <label>Modelo do Veículo</label>
+                    <input type="text" id="modelo" value="BYD" placeholder="Ex: Sedan, SUV">
+                </div>
+                <div class="form-group">
+                    <label>Placa do Veículo</label>
+                    <input type="text" id="placa" placeholder="Ex: ABC-1234">
+                </div>
+            </div>
+
+            <div class="spots-list-wrapper">
+                <h2>Bolsão de Vagas</h2>
+                <ul id="lista-lateral">
+                    <!-- Gerado via JS -->
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Container do Mapa Real -->
+        <main class="map-area">
+            <div class="city-badge">Maringá - PR (Tempo Real)</div>
+            
+            <!-- A API de mapa real vai renderizar aqui dentro -->
+            <div id="mapa-real"></div>
+        </main>
+    </div>
+
+    <!-- Scripts do Leaflet e o nosso -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+:root {
+    --bg-dark: #0f172a;
+    --bg-card: #1e293b;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --primary: #0ea5e9;
+    --green: #10b981;
+    --red: #ef4444;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Inter', sans-serif;
+    height: 100vh;
+    overflow: hidden;
+    background-color: var(--bg-dark);
+}
+
+.app-layout {
+    display: flex;
+    height: 100%;
+    width: 100%;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 350px;
+    background-color: var(--bg-dark);
+    display: flex;
+    flex-direction: column;
+    box-shadow: 5px 0 25px rgba(0,0,0,0.3);
+    z-index: 1000;
+}
+
+.brand {
+    padding: 30px 25px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.brand-dot { width: 12px; height: 12px; background-color: var(--primary); border-radius: 50%; box-shadow: 0 0 10px var(--primary); }
+.brand h1 { color: #fff; font-size: 1.2rem; letter-spacing: 2px; }
+
+.instructions {
+    padding: 20px 25px;
+    background-color: rgba(14, 165, 233, 0.1);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.instructions p { color: var(--primary); font-size: 0.85rem; line-height: 1.5; margin-bottom: 5px; font-weight: 500; }
+
+.user-card {
+    padding: 25px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.user-card h2, .spots-list-wrapper h2 {
+    font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px;
+}
+
+.form-group { margin-bottom: 15px; }
+.form-group label { display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 5px; }
+.form-group input {
+    width: 100%; padding: 12px; border-radius: 6px; border: 1px solid #334155;
+    background-color: #111827; color: #fff; font-size: 0.95rem; font-family: 'Inter';
+}
+.form-group input:focus { outline: none; border-color: var(--primary); }
+
+.spots-list-wrapper {
+    padding: 25px;
+    flex: 1;
+    overflow-y: auto;
+}
+
+#lista-lateral { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+#lista-lateral li {
+    background-color: var(--bg-card); padding: 15px; border-radius: 8px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-left: 4px solid transparent; color: #e2e8f0; font-size: 0.85rem; font-weight: 500;
+}
+#lista-lateral li.livre { border-left-color: var(--green); }
+#lista-lateral li.ocupada { border-left-color: var(--red); }
+.badge { padding: 4px 8px; border-radius: 4px; font-size: 0.7rem; font-weight: bold; text-transform: uppercase; }
+.livre .badge { background-color: rgba(16,185,129,0.15); color: #34d399; }
+.ocupada .badge { background-color: rgba(239,68,68,0.15); color: #f87171; }
+
+/* ÁREA DO MAPA */
+.map-area {
+    flex: 1;
+    position: relative;
+}
+
+#mapa-real {
+    width: 100%;
+    height: 100%;
+    z-index: 1; 
+}
+
+.city-badge {
+    position: absolute; top: 20px; right: 20px; background: #fff;
+    padding: 10px 20px; border-radius: 20px; font-weight: bold; font-size: 0.9rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15); z-index: 1000; color: #1e293b;
+}
+
+/* ESTILO DO BLOCO DE VAGA NO MAPA */
+.vaga-bloco-mapa {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 11px;
+    border-radius: 4px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+    transition: transform 0.2s, background-color 0.3s;
+    white-space: nowrap;
+}
+
+.vaga-bloco-mapa:hover {
+    transform: scale(1.1) !important;
+    z-index: 9999 !important;
+}
+
+.vaga-bloco-mapa.livre {
+    background-color: rgba(16, 185, 129, 0.95); /* Verde */
+    border: 2px solid #059669;
+}
+
+.vaga-bloco-mapa.ocupada {
+    background-color: rgba(239, 68, 68, 0.95); /* Vermelho */
+    border: 2px solid #b91c1c;
+}
